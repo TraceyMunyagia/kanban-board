@@ -1,0 +1,26 @@
+.confirm {
+  padding: 0;
+  text-align: center;
+}
+
+.confirm__icon {
+  font-size: 36px;
+  padding: 28px 24px 12px;
+  color: var(--accent-amber);
+}
+
+.confirm__message {
+  font-size: 15px;
+  color: var(--text-secondary);
+  padding: 0 24px 20px;
+  line-height: 1.5;
+}
+
+.confirm__danger {
+  background: var(--accent-rose);
+  color: #fff;
+}
+
+.confirm__danger:hover {
+  background: #ff7a93;
+}

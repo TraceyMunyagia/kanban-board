@@ -1,0 +1,77 @@
+.board-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.board {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Subtle background grid pattern */
+.board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.board__scroll {
+  display: flex;
+  gap: 16px;
+  padding: 24px 28px;
+  overflow-x: auto;
+  height: 100%;
+  align-items: flex-start;
+}
+
+/* Fade edges */
+.board::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 40px;
+  background: linear-gradient(to right, transparent, var(--bg));
+  pointer-events: none;
+}
+
+/* Add column button */
+.board__add-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 180px;
+  width: 180px;
+  min-height: 160px;
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-family: var(--font-display);
+  cursor: pointer;
+  margin-top: 0;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+  flex-shrink: 0;
+}
+
+.board__add-col-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.board__add-col:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: rgba(79,124,255,0.06);
+}
