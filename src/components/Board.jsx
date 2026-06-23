@@ -107,6 +107,7 @@ export default function Board() {
                 key={column.id}
                 column={column}
                 cards={cards}
+                team={state.team}
                 onAddCard={handleAddCard}
                 onEditCard={handleEditCard}
                 onDeleteCard={handleDeleteCard}
@@ -140,6 +141,9 @@ export default function Board() {
         card={cardModal.data}
         columnId={addToColumn}
         columns={state.columns}
+        team={state.team}
+        allCards={state.cards}
+        project={state.project}
         onSave={handleSaveCard}
         onClose={cardModal.close}
       />
