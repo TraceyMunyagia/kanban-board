@@ -1,91 +1,116 @@
 # Kanban Board
 
-A polished, production-grade Kanban board built with React. Features drag-and-drop, persistent storage, filtering, and full CRUD for cards and columns.
+# Smart Priority AI for Kanban Boards
+
+## Overview
+
+Smart Priority AI is an intelligent Kanban board feature that automatically analyzes tasks and assigns priority levels based on multiple factors such as due dates, task complexity, dependencies, and team workload.
+
+The goal is to help teams focus on the most important tasks, improve productivity, and reduce the risk of missed deadlines by providing data-driven task prioritization.
 
 ## Features
 
-- **Drag & Drop** — Move cards between columns and reorder them within a column
-- **Persistent State** — All data saved to `localStorage`, survives page refresh
-- **Full CRUD** — Create, edit, and delete both cards and columns
-- **Card details** — Title, description, priority (High/Medium/Low), tag, column
-- **Filtering** — Filter by priority, tag, or search text
-- **Stats bar** — Live count of total, active, and done cards
-- **Confirm dialogs** — Safe deletion with confirmation prompts
-- **Responsive** — Works on mobile and desktop
+### 🤖 AI-Powered Priority Assignment
+Automatically categorizes tasks as:
+- High Priority
+- Medium Priority
+- Low Priority
 
-## Folder Structure
+### 📅 Deadline Analysis
+Evaluates due dates and identifies tasks that require immediate attention.
 
-```
-kanban-board/
-├── public/
-│   └── index.html
-├── src/
-│   ├── components/
-│   │   ├── Board.jsx          # Main board layout
-│   │   ├── Board.css
-│   │   ├── Header.jsx         # Top bar with search & filters
-│   │   ├── Header.css
-│   │   ├── KanbanColumn.jsx   # Column with cards list
-│   │   ├── KanbanColumn.css
-│   │   ├── KanbanCard.jsx     # Individual card
-│   │   ├── KanbanCard.css
-│   │   ├── CardModal.jsx      # Add / edit card modal
-│   │   ├── ColumnModal.jsx    # Add / edit column modal
-│   │   ├── ConfirmDialog.jsx  # Delete confirmation
-│   │   ├── ConfirmDialog.css
-│   │   └── Modal.css          # Shared modal styles
-│   ├── context/
-│   │   └── KanbanContext.jsx  # Global state (useReducer + Context)
-│   ├── hooks/
-│   │   ├── useDragDrop.js     # HTML5 drag-and-drop logic
-│   │   └── useModal.js        # Modal open/close state
-│   ├── utils/
-│   │   └── helpers.js         # Constants, colors, date formatting
-│   ├── styles/
-│   │   └── globals.css        # CSS variables & resets
-│   ├── App.jsx
-│   └── index.js
-├── .gitignore
-├── package.json
-└── README.md
-```
+### 🔗 Dependency Detection
+Recognizes task dependencies and increases priority for tasks blocking other work.
 
-## Getting Started
+### 👥 Workload Awareness
+Considers team member workload when recommending task priorities.
 
-### Prerequisites
-- Node.js 16+ and npm
+### ⚠️ Risk Identification
+Highlights tasks that may cause project delays if not addressed promptly.
 
-### Install & Run
+### 📊 Dynamic Prioritization
+Updates task priorities as project conditions change.
 
-```bash
-# 1. Install dependencies
-npm install
+## How It Works
 
-# 2. Start development server
-npm start
-```
+The AI evaluates multiple factors:
 
-The app opens at **http://localhost:3000**
+| Factor | Description |
+|----------|------------|
+| Due Date | Tasks with closer deadlines receive higher priority |
+| Dependencies | Tasks blocking other tasks are prioritized |
+| Complexity | Larger tasks may require earlier scheduling |
+| Workload | Team capacity influences task urgency |
+| Status | Existing progress affects priority calculations |
 
-### Build for Production
+The system then generates a priority score and assigns:
 
-```bash
-npm run build
-```
+- 🔴 High Priority
+- 🟡 Medium Priority
+- 🟢 Low Priority
 
-Output goes to the `/build` folder — ready to deploy to Netlify, Vercel, or any static host.
+## Example
 
-## Usage
+### Input
 
-| Action | How |
-|--------|-----|
-| Add card (quick) | Click **+ Add card** at the bottom of any column |
-| Add card (full) | Click **+ Add Column** then choose a column in the modal |
-| Edit card | Click anywhere on a card |
-| Delete card | Hover a card → click **×** in the top-right corner |
-| Move card | Drag and drop to any position in any column |
-| Add column | Click **+ Add Column** in the header |
-| Edit column | Click **✎** icon in the column header |
-| Delete column | Click **×** icon in the column header |
-| Search | Type in the search box (top-right) |
-| Filter | Use the Priority or Tag dropdowns |
+Task:
+- Complete Student Authentication Module
+
+Details:
+- Due in 2 days
+- Blocks OTP Integration
+- Assigned developer has low workload
+
+### AI Output
+
+Priority:
+High Priority 🔴
+
+Reason:
+- Deadline approaching
+- Dependency blocker detected
+- Available development capacity
+
+## Benefits
+
+- Improves team focus
+- Reduces missed deadlines
+- Increases project visibility
+- Supports better sprint planning
+- Enables smarter task management
+- Minimizes manual prioritization effort
+
+## Technologies
+
+- Artificial Intelligence (AI)
+- Machine Learning Concepts
+- Kanban Workflow Management
+- Task Analytics
+- Priority Scoring Algorithms
+
+## Future Enhancements
+
+- Natural language task analysis
+- AI-generated task recommendations
+- Sprint planning assistant
+- Deadline prediction
+- Productivity insights dashboard
+- Team performance analytics
+
+## Use Cases
+
+- Software Development Teams
+- Student Management Platforms
+- Project Management Systems
+- Agile Teams
+- Startups and SMEs
+- Educational Institutions
+
+## Author
+
+Developed as an AI-enhanced Kanban board feature focused on intelligent task prioritization and workflow optimization.
+
+
+
+
+
