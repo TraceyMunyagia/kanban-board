@@ -20,6 +20,35 @@ export const TAGS = [
 ];
 
 /**
+ * Format an ISO date (YYYY-MM-DD) for display.
+ */
+export function formatDueDate(isoDate) {
+  if (!isoDate) return '';
+  const date = new Date(isoDate + 'T00:00:00');
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const diff = Math.round((date - now) / 86_400_000);
+
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Tomorrow';
+  if (diff === -1) return 'Yesterday';
+  if (diff < 0) return `${Math.abs(diff)}d overdue`;
+  if (diff <= 7) return `In ${diff}d`;
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+export function isDueDateOverdue(isoDate) {
+  if (!isoDate) return false;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return new Date(isoDate + 'T00:00:00') < today;
+}
+
+export function priorityLabel(value) {
+  return PRIORITIES.find(p => p.value === value)?.label || value;
+}
+
+/**
  * Format a date string into a human-readable relative time.
  */
 export function formatRelativeDate(isoString) {

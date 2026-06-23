@@ -5,6 +5,7 @@ import './KanbanColumn.css';
 export default function KanbanColumn({
   column,
   cards,
+  team,
   onAddCard,
   onEditCard,
   onDeleteCard,
@@ -83,6 +84,7 @@ export default function KanbanColumn({
           >
             <KanbanCard
               card={card}
+              team={team}
               onEdit={onEditCard}
               onDelete={onDeleteCard}
               isDragging={dragHandlers.isDraggingCard(card.id)}

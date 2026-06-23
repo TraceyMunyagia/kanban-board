@@ -136,6 +136,73 @@
   flex-shrink: 0;
 }
 
+.kcard--has-suggestion {
+  border-color: rgba(124,92,255,0.3);
+}
+
+.kcard__top-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kcard__ai-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: capitalize;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: rgba(124,92,255,0.15);
+  color: var(--accent-violet, #9b7fff);
+  border: 1px solid rgba(124,92,255,0.3);
+}
+
+.kcard__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.kcard__assignee {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.kcard__assignee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.kcard__due {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.kcard__due--overdue {
+  color: var(--accent-rose);
+  border-color: rgba(255,95,126,0.35);
+  background: rgba(255,95,126,0.1);
+}
+
+.kcard__deps {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
 .kcard__date {
   font-family: var(--font-mono);
   font-size: 10px;
